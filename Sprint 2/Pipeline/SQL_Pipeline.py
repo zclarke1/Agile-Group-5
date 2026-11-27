@@ -1,5 +1,6 @@
 #This file will be used to load our SQL database into python, handle null values and catagorize data numerically and catagorical data.
 
+import pyodbc
 import pandas as pd
 
 #this will catagorize text columns from numerical ones, satisfying part of task 6 from our sprint backlog
@@ -8,10 +9,7 @@ TEXT_COLUMNS = ["Name", "Club", "Position", "Nationality", "Jersey_Number"]
 #this is the pipeline and will satisfy system requirements 020 and 030
 #it also satisfies Task 5 (Add SQL database to python using a pipeline) from our sprint backlog
 def load_players():
-    
-    import pyodbc
     connection = pyodbc.connect(
-    
         "DRIVER={ODBC Driver 17 for SQL Server};"
         r"SERVER=SPENCER\SQLSERVER;"
         "DATABASE=FootballAnalytics;"
